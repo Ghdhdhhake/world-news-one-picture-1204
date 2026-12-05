@@ -31,6 +31,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 `main.ts` (Node 22, standard library only) validates `entry.png` — PNG magic,
-1 MiB size cap, 1024×1024 dimensions, indexed colour, an IDAT chunk and an
-IEND trailer — then copies it byte-for-byte to `$MAKEFUN_OUTPUT_DIR`
-(default `/output`) and verifies the copy is identical.
+1 MiB size cap, 1024×1024 dimensions, indexed colour, a well-formed chunk
+stream (IHDR first, IEND last, no truncation or trailing bytes), the CRC-32
+of every chunk, and a PLTE palette chunk before the first IDAT — then copies
+it byte-for-byte to `$MAKEFUN_OUTPUT_DIR` (default `/output`) and verifies
+the copy is identical.
